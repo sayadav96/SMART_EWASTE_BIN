@@ -1,0 +1,8 @@
+.venv/
+Backend/
+AI_Model/
+Dashboard/
+ESP32/
+test_ai.py
+*.pyc
+__pycache__/

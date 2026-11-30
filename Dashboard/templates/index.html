@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart E-Waste Collection Bin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        header {
+            background: #182438;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #39d98a;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 15px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: #1c2a40;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .value {
+            font-size: 25px;
+            font-weight: bold;
+            color: #39d98a;
+        }
+
+        .camera img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 14px 24px;
+            margin: 8px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .open-btn {
+            background: #39d98a;
+            color: #102018;
+        }
+
+        .close-btn {
+            background: #ff6262;
+            color: white;
+        }
+
+        .status {
+            color: #39d98a;
+            font-weight: bold;
+        }
+
+        @media(max-width: 650px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SMART E-WASTE COLLECTION BIN</h1>
+    <p>AI Powered Intelligent Recycling System</p>
+</header>
+
+<div class="container">
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>Live Camera</h2>
+            <div class="camera">
+                <img src="/video_feed" alt="Live Webcam">
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>AI Detection</h2>
+            <p class="value" id="prediction">WAITING...</p>
+            <p>Confidence: <span id="confidence">0</span>%</p>
+        </div>
+
+        <div class="card">
+            <h2>Bin Status</h2>
+            <p class="value" id="binStatus">CLOSED</p>
+            <p>ESP32: <span id="espStatus">CONNECTING...</span></p>
+        </div>
+
+        <div class="card">
+            <h2>Operating Mode</h2>
+            <p class="value" id="mode">AUTO</p>
+            <p>System: <span class="status">RUNNING</span></p>
+        </div>
+
+        <div class="card">
+            <h2>Bin Operating Mode</h2>
+
+            <button class="open-btn" onclick="changeMode('AUTO')">
+                AUTOMATIC MODE
+            </button>
+
+            <button class="close-btn" onclick="changeMode('MANUAL')">
+                MANUAL MODE
+            </button>
+
+            <p>Current Mode: <strong id="currentMode">AUTO</strong></p>
+        </div>
+
+        <div class="card">
+            <h2>Manual Bin Control</h2>
+
+            <button class="open-btn" onclick="sendCommand('open')">
+                OPEN BIN
+            </button>
+
+            <button class="close-btn" onclick="sendCommand('close')">
+                CLOSE BIN
+            </button>
+
+            <p id="commandMessage">Ready for commands.</p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+async function updateDashboard() {
+    try {
+        const response = await fetch("/status");
+        const data = await response.json();
+
+        document.getElementById("prediction").textContent =
+            data.prediction;
+
+        document.getElementById("confidence").textContent =
+            data.confidence;
+
+        document.getElementById("binStatus").textContent =
+            data.bin_status;
+
+        document.getElementById("espStatus").textContent =
+            data.esp32_status;
+
+        document.getElementById("mode").textContent =
+            data.mode;
+
+        document.getElementById("currentMode").textContent =
+            data.mode;
+
+    } catch (error) {
+        console.log("Dashboard update failed:", error);
+    }
+}
+
+
+async function sendCommand(command) {
+    const message = document.getElementById("commandMessage");
+
+    message.textContent = "Sending command...";
+
+    try {
+        const response = await fetch("/api/" + command, {
+            method: "POST"
+        });
+
+        const data = await response.json();
+
+        message.textContent = data.message;
+
+        if (data.success) {
+            updateDashboard();
+        }
+
+    } catch (error) {
+        message.textContent = "Command failed. Check connection.";
+    }
+}
+
+
+async function changeMode(mode) {
+    const message = document.getElementById("commandMessage");
+
+    try {
+        const response = await fetch("/api/mode", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({mode: mode})
+        });
+
+        const data = await response.json();
+
+        message.textContent = data.message;
+
+        updateDashboard();
+
+    } catch (error) {
+        message.textContent = "Mode change failed.";
+    }
+}
+
+
+setInterval(updateDashboard, 1000);
+updateDashboard();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Local Python environments
+.venv/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Runtime-generated files
+Backend/current_frame.jpg
+
+# Local tooling and deployment output
+.vercel/
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/

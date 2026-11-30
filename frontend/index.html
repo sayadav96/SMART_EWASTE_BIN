@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart E-Waste Collection Bin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <h1>SMART E-WASTE COLLECTION BIN</h1>
+    <p>AI Powered Intelligent Recycling System</p>
+</header>
+
+<main class="container">
+    <div class="grid">
+        <section class="card camera-card">
+            <h2>Live Camera</h2>
+            <img id="videoFeed" alt="Live Webcam">
+        </section>
+
+        <section class="card">
+            <h2>AI Detection</h2>
+            <p class="value" id="prediction">WAITING...</p>
+            <p>Confidence: <span id="confidence">0</span>%</p>
+        </section>
+
+        <section class="card">
+            <h2>Bin Status</h2>
+            <p class="value" id="binStatus">CLOSED</p>
+            <p>ESP32: <span id="espStatus">CONNECTING...</span></p>
+        </section>
+
+        <section class="card">
+            <h2>Operating Mode</h2>
+            <p class="value" id="mode">AUTO</p>
+            <p>System: <span class="status">RUNNING</span></p>
+        </section>
+
+        <section class="card">
+            <h2>Bin Operating Mode</h2>
+            <button class="open-btn" id="autoButton">AUTOMATIC MODE</button>
+            <button class="close-btn" id="manualButton">MANUAL MODE</button>
+            <p>Current Mode: <strong id="currentMode">AUTO</strong></p>
+        </section>
+
+        <section class="card">
+            <h2>Manual Bin Control</h2>
+            <button class="open-btn" id="openButton">OPEN BIN</button>
+            <button class="close-btn" id="closeButton">CLOSE BIN</button>
+            <p id="commandMessage">Ready for commands.</p>
+        </section>
+    </div>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
